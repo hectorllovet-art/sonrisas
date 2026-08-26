@@ -1,0 +1,783 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="description" content="Clínica Dental Sonrisas: odontología general, estética y preventiva. Pida cita en menos de un minuto." />
+<meta name="theme-color" content="#F5F6F4" />
+<title>Sonrisas — Clínica Dental</title>
+
+<style>
+  /* ---------- Tokens: tema claro (base, sin estampar) ---------- */
+  :root {
+    --porcelana:   #F5F6F4;
+    --marfil:      #EFE9DF;
+    --esmalte:     #FFFFFF;
+    --tinta:       #14322D;
+    --tinta-suave: #5B7370;
+    --jade:        #1F6B5B;
+    --jade-fuerte: #17564A;
+    --incisal:     #C7DAD6;
+    --filete:      #DCE4E1;
+    --sobre-jade:  #FFFFFF;
+    --sombra:      0 1px 2px rgba(20,50,45,.04), 0 12px 32px -12px rgba(20,50,45,.14);
+
+    --display: Didot, "Bodoni MT", "Baskerville Old Face", Baskerville, "Hoefler Text", Cambria, Georgia, serif;
+    --texto: "Segoe UI", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+
+    --ancho: 1080px;
+    --margen: clamp(20px, 5vw, 48px);
+  }
+
+  /* ---------- Tokens: tema oscuro por preferencia del sistema ---------- */
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --porcelana:   #0E1A18;
+      --marfil:      #16201C;
+      --esmalte:     #142521;
+      --tinta:       #E7EEEB;
+      --tinta-suave: #94AAA5;
+      --jade:        #63C3A8;
+      --jade-fuerte: #7FD4BB;
+      --incisal:     #2B4A43;
+      --filete:      #233C37;
+      --sobre-jade:  #0B1614;
+      --sombra:      0 1px 2px rgba(0,0,0,.3), 0 12px 32px -12px rgba(0,0,0,.55);
+    }
+  }
+
+  /* ---------- Tokens: tema oscuro elegido explícitamente ---------- */
+  :root[data-theme="dark"] {
+    --porcelana:   #0E1A18;
+    --marfil:      #16201C;
+    --esmalte:     #142521;
+    --tinta:       #E7EEEB;
+    --tinta-suave: #94AAA5;
+    --jade:        #63C3A8;
+    --jade-fuerte: #7FD4BB;
+    --incisal:     #2B4A43;
+    --filete:      #233C37;
+    --sobre-jade:  #0B1614;
+    --sombra:      0 1px 2px rgba(0,0,0,.3), 0 12px 32px -12px rgba(0,0,0,.55);
+  }
+
+  /* ---------- Base ---------- */
+  *, *::before, *::after { box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    margin: 0;
+    background: var(--porcelana);
+    color: var(--tinta);
+    font-family: var(--texto);
+    font-size: 1.0625rem;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3 { margin: 0; font-weight: 400; text-wrap: balance; }
+  p { margin: 0; }
+  ul { margin: 0; padding: 0; list-style: none; }
+  a { color: inherit; }
+
+  :focus-visible {
+    outline: 2px solid var(--jade);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  .envoltura {
+    width: 100%;
+    max-width: var(--ancho);
+    margin-inline: auto;
+    padding-inline: var(--margen);
+  }
+
+  .etiqueta {
+    font-size: .6875rem;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    color: var(--tinta-suave);
+    font-weight: 600;
+  }
+
+  /* ---------- Botones ---------- */
+  .boton {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: .5em;
+    font-family: inherit;
+    font-size: .9375rem;
+    font-weight: 600;
+    letter-spacing: .01em;
+    line-height: 1;
+    padding: 1.05em 1.6em;
+    border: 1px solid transparent;
+    border-radius: 2px;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color .18s ease, color .18s ease, border-color .18s ease;
+  }
+  .boton--solido {
+    background: var(--jade);
+    color: var(--sobre-jade);
+  }
+  .boton--solido:hover { background: var(--jade-fuerte); }
+  .boton--linea {
+    background: transparent;
+    color: var(--tinta);
+    border-color: var(--filete);
+  }
+  .boton--linea:hover { border-color: var(--tinta); }
+  .boton--compacto { padding: .8em 1.25em; font-size: .875rem; }
+
+  /* ---------- Cabecera ---------- */
+  .cabecera {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: color-mix(in srgb, var(--porcelana) 88%, transparent);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--filete);
+  }
+  .cabecera__fila {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    min-height: 68px;
+  }
+  .logotipo {
+    font-family: var(--display);
+    font-size: 1.5rem;
+    letter-spacing: .01em;
+    text-decoration: none;
+    line-height: 1;
+  }
+  .logotipo span { color: var(--jade); }
+  .cabecera__enlaces {
+    display: flex;
+    align-items: center;
+    gap: clamp(16px, 3vw, 34px);
+  }
+  .enlace-nav {
+    font-size: .9375rem;
+    text-decoration: none;
+    color: var(--tinta-suave);
+    transition: color .18s ease;
+  }
+  .enlace-nav:hover { color: var(--tinta); }
+  @media (max-width: 640px) {
+    .enlace-nav { display: none; }
+  }
+
+  /* ---------- Hero ---------- */
+  .hero { padding-block: clamp(56px, 11vw, 108px) 0; }
+  .hero h1 {
+    font-family: var(--display);
+    font-size: clamp(3rem, 9vw, 5.5rem);
+    line-height: 1.02;
+    letter-spacing: -.015em;
+    margin-block: .28em .5em;
+    max-width: 12ch;
+  }
+  .hero h1 em {
+    font-style: italic;
+    color: var(--jade);
+  }
+  .hero__texto {
+    max-width: 46ch;
+    color: var(--tinta-suave);
+    font-size: 1.125rem;
+  }
+  .hero__acciones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 2.25rem;
+  }
+
+  /* Arcada: el filete-horizonte con sus marcas */
+  .arcada {
+    display: block;
+    width: 100%;
+    height: clamp(70px, 9vw, 118px);
+    margin-top: clamp(48px, 7vw, 84px);
+    overflow: visible;
+  }
+  .arcada__curva {
+    fill: none;
+    stroke: var(--incisal);
+    stroke-width: 1;
+  }
+  .arcada__marca {
+    stroke: var(--incisal);
+    stroke-width: 1;
+  }
+  .arcada__marca--acento { stroke: var(--jade); }
+
+  /* ---------- Banda de confianza ---------- */
+  .banda {
+    background: var(--marfil);
+    padding-block: clamp(52px, 8vw, 88px);
+    margin-top: clamp(20px, 4vw, 40px);
+  }
+  .promesas {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: clamp(28px, 4vw, 56px);
+    margin-top: 2.5rem;
+  }
+  .promesa h3 {
+    font-family: var(--display);
+    font-size: 1.375rem;
+    line-height: 1.25;
+    margin-bottom: .5rem;
+  }
+  .promesa p {
+    color: var(--tinta-suave);
+    font-size: .9375rem;
+  }
+  .promesa__regla {
+    display: block;
+    width: 28px;
+    height: 1px;
+    background: var(--jade);
+    margin-bottom: 1.25rem;
+  }
+  @media (max-width: 760px) {
+    .promesas { grid-template-columns: 1fr; gap: 32px; }
+  }
+
+  /* ---------- Tratamientos ---------- */
+  .tratamientos { padding-block: clamp(64px, 9vw, 104px); }
+  .titular {
+    font-family: var(--display);
+    font-size: clamp(1.9rem, 4.2vw, 2.75rem);
+    line-height: 1.14;
+    letter-spacing: -.01em;
+    margin-top: .6rem;
+    max-width: 18ch;
+  }
+  .lista-tratamientos { margin-top: 2.75rem; }
+  .lista-tratamientos li {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 24px;
+    padding-block: 1.05rem;
+    border-top: 1px solid var(--filete);
+  }
+  .lista-tratamientos li:last-child { border-bottom: 1px solid var(--filete); }
+  .tratamiento__nombre { font-size: 1.0625rem; }
+  .tratamiento__duracion {
+    font-size: .875rem;
+    color: var(--tinta-suave);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  /* ---------- Formulario ---------- */
+  .agenda {
+    padding-block: clamp(64px, 9vw, 104px);
+    border-top: 1px solid var(--filete);
+  }
+  .agenda__rejilla {
+    display: grid;
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+    gap: clamp(36px, 6vw, 72px);
+    align-items: start;
+  }
+  @media (max-width: 900px) {
+    .agenda__rejilla { grid-template-columns: 1fr; }
+  }
+  .agenda__intro p {
+    color: var(--tinta-suave);
+    margin-top: 1.25rem;
+    max-width: 38ch;
+  }
+  .agenda__datos {
+    margin-top: 2rem;
+    display: grid;
+    gap: 1rem;
+    font-size: .9375rem;
+  }
+  .agenda__datos div { display: grid; gap: .15rem; }
+  .agenda__datos a { text-decoration: none; }
+  .agenda__datos a:hover { color: var(--jade); }
+
+  .tarjeta {
+    background: var(--esmalte);
+    border: 1px solid var(--filete);
+    border-radius: 3px;
+    box-shadow: var(--sombra);
+    padding: clamp(24px, 4vw, 40px);
+  }
+
+  .campos {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.15rem;
+  }
+  .campo { display: grid; gap: .45rem; }
+  .campo--ancho { grid-column: 1 / -1; }
+  @media (max-width: 520px) {
+    .campos { grid-template-columns: 1fr; }
+    .campo { grid-column: 1 / -1; }
+  }
+
+  .campo label {
+    font-size: .6875rem;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    font-weight: 600;
+    color: var(--tinta-suave);
+  }
+  .campo input,
+  .campo select,
+  .campo textarea {
+    font-family: inherit;
+    font-size: 1rem;
+    color: var(--tinta);
+    background: var(--porcelana);
+    border: 1px solid var(--filete);
+    border-radius: 2px;
+    padding: .8em .85em;
+    width: 100%;
+    transition: border-color .18s ease;
+  }
+  .campo textarea { resize: vertical; min-height: 92px; }
+  .campo input:hover,
+  .campo select:hover,
+  .campo textarea:hover { border-color: var(--incisal); }
+  .campo input:focus,
+  .campo select:focus,
+  .campo textarea:focus {
+    border-color: var(--jade);
+    outline: 2px solid color-mix(in srgb, var(--jade) 30%, transparent);
+    outline-offset: 0;
+  }
+  .campo select {
+    appearance: none;
+    background-image: linear-gradient(45deg, transparent 50%, currentColor 50%),
+                      linear-gradient(135deg, currentColor 50%, transparent 50%);
+    background-position: calc(100% - 18px) calc(50% + 1px), calc(100% - 13px) calc(50% + 1px);
+    background-size: 5px 5px, 5px 5px;
+    background-repeat: no-repeat;
+    padding-right: 2.4em;
+  }
+
+  .aviso {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: flex-start;
+    gap: .65rem;
+    font-size: .8125rem;
+    color: var(--tinta-suave);
+    line-height: 1.55;
+  }
+  .aviso input { margin-top: .28em; accent-color: var(--jade); flex: none; }
+
+  .envio {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px;
+    margin-top: .35rem;
+  }
+  .envio p {
+    font-size: .8125rem;
+    color: var(--tinta-suave);
+  }
+
+  /* Confirmación */
+  .confirmacion { display: none; }
+  .confirmacion[data-visible="true"] { display: block; }
+  .confirmacion h3 {
+    font-family: var(--display);
+    font-size: 1.75rem;
+    line-height: 1.2;
+    margin-bottom: .75rem;
+  }
+  .confirmacion p { color: var(--tinta-suave); }
+  .resumen {
+    margin: 1.75rem 0;
+    border-top: 1px solid var(--filete);
+    font-size: .9375rem;
+  }
+  .resumen div {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    padding-block: .7rem;
+    border-bottom: 1px solid var(--filete);
+  }
+  .resumen dt { color: var(--tinta-suave); }
+  .resumen dd { margin: 0; text-align: right; font-variant-numeric: tabular-nums; }
+
+  /* ---------- Pie ---------- */
+  .pie {
+    border-top: 1px solid var(--filete);
+    padding-block: clamp(40px, 6vw, 64px);
+    background: var(--marfil);
+  }
+  .pie__fila {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 28px;
+  }
+  .pie__legal {
+    font-size: .8125rem;
+    color: var(--tinta-suave);
+    margin-top: .75rem;
+  }
+  .pie__enlaces {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    font-size: .875rem;
+  }
+  .pie__enlaces a { text-decoration: none; color: var(--tinta-suave); }
+  .pie__enlaces a:hover { color: var(--tinta); }
+
+  /* ---------- Entrada en escena ---------- */
+  .aparece {
+    opacity: 0;
+    transform: translateY(14px);
+    animation: subir .8s cubic-bezier(.22,.61,.36,1) forwards;
+  }
+  .aparece:nth-child(1) { animation-delay: .05s; }
+  .aparece:nth-child(2) { animation-delay: .14s; }
+  .aparece:nth-child(3) { animation-delay: .23s; }
+  .aparece:nth-child(4) { animation-delay: .32s; }
+  @keyframes subir {
+    to { opacity: 1; transform: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .aparece { animation: none; opacity: 1; transform: none; }
+    * { transition-duration: .01ms !important; }
+  }
+</style>
+</head>
+<body>
+
+<header class="cabecera">
+  <div class="envoltura cabecera__fila">
+    <a class="logotipo" href="#inicio">Sonrisas<span>.</span></a>
+    <nav class="cabecera__enlaces">
+      <a class="enlace-nav" href="#tratamientos">Tratamientos</a>
+      <!-- REEMPLAZAR: teléfono real de la clínica -->
+      <a class="enlace-nav" href="tel:+34910000000">+34 910 000 000</a>
+      <a class="boton boton--solido boton--compacto" href="#agendar">Pedir cita</a>
+    </nav>
+  </div>
+</header>
+
+<main id="inicio">
+  <section class="hero">
+    <div class="envoltura">
+      <p class="etiqueta aparece">Clínica dental · Madrid</p>
+      <h1 class="aparece">Cuidamos su <em>sonrisa</em> con calma.</h1>
+      <p class="hero__texto aparece">
+        Odontología general, estética y preventiva. Una sola cita para conocerle,
+        revisar su boca y explicarle con claridad qué necesita — y qué no.
+      </p>
+      <div class="hero__acciones aparece">
+        <a class="boton boton--solido" href="#agendar">Pedir cita</a>
+        <!-- REEMPLAZAR: teléfono real de la clínica -->
+        <a class="boton boton--linea" href="tel:+34910000000">Llamar a la clínica</a>
+      </div>
+    </div>
+
+    <svg class="arcada" viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+      <path id="curvaArcada" class="arcada__curva" d="M 0 104 Q 600 4 1200 104" vector-effect="non-scaling-stroke" />
+      <g id="marcasArcada"></g>
+    </svg>
+  </section>
+
+  <section class="banda">
+    <div class="envoltura">
+      <p class="etiqueta">Cómo trabajamos</p>
+      <div class="promesas">
+        <article class="promesa">
+          <span class="promesa__regla" aria-hidden="true"></span>
+          <h3>Primera visita sin coste</h3>
+          <p>Revisión completa, radiografía y presupuesto cerrado por escrito antes de empezar nada.</p>
+        </article>
+        <article class="promesa">
+          <span class="promesa__regla" aria-hidden="true"></span>
+          <h3>Un solo dentista</h3>
+          <p>La misma persona le atiende de principio a fin. Sin rotaciones ni explicaciones repetidas.</p>
+        </article>
+        <article class="promesa">
+          <span class="promesa__regla" aria-hidden="true"></span>
+          <h3>Horario que encaja</h3>
+          <p>Abrimos de lunes a viernes hasta las 20:00 y sábados por la mañana.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="tratamientos" id="tratamientos">
+    <div class="envoltura">
+      <p class="etiqueta">Tratamientos</p>
+      <h2 class="titular">Lo que hacemos, sin letra pequeña.</h2>
+      <ul class="lista-tratamientos">
+        <li><span class="tratamiento__nombre">Revisión y limpieza</span><span class="tratamiento__duracion">45 min</span></li>
+        <li><span class="tratamiento__nombre">Ortodoncia invisible</span><span class="tratamiento__duracion">60 min</span></li>
+        <li><span class="tratamiento__nombre">Implantes</span><span class="tratamiento__duracion">60 min</span></li>
+        <li><span class="tratamiento__nombre">Estética dental y blanqueamiento</span><span class="tratamiento__duracion">45 min</span></li>
+        <li><span class="tratamiento__nombre">Odontopediatría</span><span class="tratamiento__duracion">30 min</span></li>
+        <li><span class="tratamiento__nombre">Urgencias y dolor</span><span class="tratamiento__duracion">Mismo día</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="agenda" id="agendar">
+    <div class="envoltura agenda__rejilla">
+      <div class="agenda__intro">
+        <p class="etiqueta">Pedir cita</p>
+        <h2 class="titular">Elija el día. Nosotros confirmamos.</h2>
+        <p>Escríbanos su preferencia y le confirmamos por teléfono en menos de 24 horas laborables.</p>
+
+        <div class="agenda__datos">
+          <!-- REEMPLAZAR: dirección, teléfono, correo y horario reales -->
+          <div>
+            <span class="etiqueta">Dirección</span>
+            <span>Calle del Prado 12, bajo · 28014 Madrid</span>
+          </div>
+          <div>
+            <span class="etiqueta">Teléfono</span>
+            <a href="tel:+34910000000">+34 910 000 000</a>
+          </div>
+          <div>
+            <span class="etiqueta">Correo</span>
+            <a href="mailto:hola@clinicasonrisas.es">hola@clinicasonrisas.es</a>
+          </div>
+          <div>
+            <span class="etiqueta">Horario</span>
+            <span>Lun–Vie 9:00–20:00 · Sáb 9:00–14:00</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="tarjeta">
+        <!--
+          SIN BACKEND: el formulario no envía nada por sí solo.
+          Para ponerlo en producción, elija una:
+            a) action="https://formspree.io/f/XXXX" method="post" (y borre el JS de envío)
+            b) su propio endpoint dentro de enviarReserva()
+          Mientras tanto, el botón abre WhatsApp con la cita ya redactada.
+        -->
+        <form id="formCita" novalidate>
+          <div class="campos">
+            <div class="campo">
+              <label for="nombre">Nombre y apellidos</label>
+              <input id="nombre" name="nombre" type="text" autocomplete="name" required />
+            </div>
+            <div class="campo">
+              <label for="telefono">Teléfono</label>
+              <input id="telefono" name="telefono" type="tel" autocomplete="tel" required />
+            </div>
+            <div class="campo campo--ancho">
+              <label for="email">Correo electrónico</label>
+              <input id="email" name="email" type="email" autocomplete="email" required />
+            </div>
+            <div class="campo campo--ancho">
+              <label for="motivo">Motivo de la visita</label>
+              <select id="motivo" name="motivo" required>
+                <option value="Revisión y limpieza">Revisión y limpieza</option>
+                <option value="Ortodoncia invisible">Ortodoncia invisible</option>
+                <option value="Implantes">Implantes</option>
+                <option value="Estética dental y blanqueamiento">Estética dental y blanqueamiento</option>
+                <option value="Odontopediatría">Odontopediatría</option>
+                <option value="Urgencia o dolor">Urgencia o dolor</option>
+                <option value="Aún no lo sé">Aún no lo sé</option>
+              </select>
+            </div>
+            <div class="campo">
+              <label for="fecha">Día preferido</label>
+              <input id="fecha" name="fecha" type="date" required />
+            </div>
+            <div class="campo">
+              <label for="franja">Franja horaria</label>
+              <select id="franja" name="franja" required>
+                <option value="Mañana (9:00–14:00)">Mañana (9:00–14:00)</option>
+                <option value="Tarde (16:00–20:00)">Tarde (16:00–20:00)</option>
+                <option value="Me da igual">Me da igual</option>
+              </select>
+            </div>
+            <div class="campo campo--ancho">
+              <label for="mensaje">Algo que debamos saber (opcional)</label>
+              <textarea id="mensaje" name="mensaje" rows="3"></textarea>
+            </div>
+
+            <label class="aviso" for="consentimiento">
+              <input id="consentimiento" name="consentimiento" type="checkbox" required />
+              <span>Acepto que la clínica trate mis datos para gestionar esta cita, conforme a la <a href="#privacidad">política de privacidad</a>.</span>
+            </label>
+
+            <div class="envio">
+              <button class="boton boton--solido" type="submit">Solicitar cita</button>
+              <p>Sin pago por adelantado. Puede cancelar cuando quiera.</p>
+            </div>
+          </div>
+        </form>
+
+        <div class="confirmacion" id="confirmacion" role="status" aria-live="polite">
+          <h3>Solicitud preparada</h3>
+          <p>Revise los datos y envíelos por WhatsApp; le confirmamos la hora exacta en menos de 24 horas laborables.</p>
+          <dl class="resumen" id="resumenCita"></dl>
+          <div class="hero__acciones">
+            <a class="boton boton--solido" id="enlaceWhatsapp" href="#" target="_blank" rel="noopener">Enviar por WhatsApp</a>
+            <button class="boton boton--linea" type="button" id="volverForm">Modificar datos</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="pie" id="privacidad">
+  <div class="envoltura pie__fila">
+    <div>
+      <a class="logotipo" href="#inicio">Sonrisas<span>.</span></a>
+      <!-- REEMPLAZAR: número de registro sanitario -->
+      <p class="pie__legal">Clínica Dental Sonrisas · Nº de registro sanitario 000000</p>
+    </div>
+    <nav class="pie__enlaces">
+      <a href="#tratamientos">Tratamientos</a>
+      <a href="#agendar">Pedir cita</a>
+      <a href="#privacidad">Privacidad</a>
+      <a href="#privacidad">Aviso legal</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    "use strict";
+
+    /* ---------- Marcas de medición sobre la curva de la arcada ---------- */
+    var curva = document.getElementById("curvaArcada");
+    var grupo = document.getElementById("marcasArcada");
+    if (curva && grupo && typeof curva.getTotalLength === "function") {
+      var total = curva.getTotalLength();
+      var pasos = 33;
+      for (var i = 0; i <= pasos; i++) {
+        var t = i / pasos;
+        var p = curva.getPointAtLength(total * t);
+        var q = curva.getPointAtLength(Math.min(total, total * t + 0.5));
+        var ang = Math.atan2(q.y - p.y, q.x - p.x) + Math.PI / 2;
+        var mayor = i % 4 === 0;
+        var largo = mayor ? 11 : 5;
+        var linea = document.createElementNS("http://www.w3.org/2000/svg", "line");
+        linea.setAttribute("x1", p.x.toFixed(2));
+        linea.setAttribute("y1", p.y.toFixed(2));
+        linea.setAttribute("x2", (p.x + Math.cos(ang) * largo).toFixed(2));
+        linea.setAttribute("y2", (p.y + Math.sin(ang) * largo).toFixed(2));
+        linea.setAttribute("vector-effect", "non-scaling-stroke");
+        linea.setAttribute("class", i === Math.round(pasos / 2) ? "arcada__marca arcada__marca--acento" : "arcada__marca");
+        grupo.appendChild(linea);
+      }
+    }
+
+    /* ---------- Formulario de cita ---------- */
+    var form = document.getElementById("formCita");
+    var confirmacion = document.getElementById("confirmacion");
+    var resumen = document.getElementById("resumenCita");
+    var enlaceWa = document.getElementById("enlaceWhatsapp");
+    var volver = document.getElementById("volverForm");
+
+    /* REEMPLAZAR: WhatsApp de la clínica, en formato internacional sin signos */
+    var WHATSAPP = "34910000000";
+
+    var fecha = document.getElementById("fecha");
+    if (fecha) {
+      fecha.min = new Date().toISOString().slice(0, 10);
+    }
+
+    function formateaFecha(valor) {
+      if (!valor) return "—";
+      var partes = valor.split("-");
+      var d = new Date(Number(partes[0]), Number(partes[1]) - 1, Number(partes[2]));
+      return d.toLocaleDateString("es-ES", { weekday: "long", day: "numeric", month: "long" });
+    }
+
+    function enviarReserva(datos) {
+      /* Punto de integración: aquí iría el fetch() a su backend o CRM.
+         Por ahora devuelve la cita redactada para WhatsApp. */
+      return [
+        "Hola, quiero pedir cita en Sonrisas.",
+        "",
+        "Nombre: " + datos.nombre,
+        "Teléfono: " + datos.telefono,
+        "Correo: " + datos.email,
+        "Motivo: " + datos.motivo,
+        "Día preferido: " + formateaFecha(datos.fecha),
+        "Franja: " + datos.franja,
+        datos.mensaje ? "Nota: " + datos.mensaje : ""
+      ].filter(Boolean).join("\n");
+    }
+
+    if (form) {
+      form.addEventListener("submit", function (evento) {
+        evento.preventDefault();
+        if (!form.reportValidity()) return;
+
+        var datos = {
+          nombre: document.getElementById("nombre").value.trim(),
+          telefono: document.getElementById("telefono").value.trim(),
+          email: document.getElementById("email").value.trim(),
+          motivo: document.getElementById("motivo").value,
+          fecha: document.getElementById("fecha").value,
+          franja: document.getElementById("franja").value,
+          mensaje: document.getElementById("mensaje").value.trim()
+        };
+
+        var filas = [
+          ["Paciente", datos.nombre],
+          ["Teléfono", datos.telefono],
+          ["Motivo", datos.motivo],
+          ["Día", formateaFecha(datos.fecha)],
+          ["Franja", datos.franja]
+        ];
+
+        resumen.innerHTML = "";
+        filas.forEach(function (fila) {
+          var envoltura = document.createElement("div");
+          var dt = document.createElement("dt");
+          var dd = document.createElement("dd");
+          dt.textContent = fila[0];
+          dd.textContent = fila[1];
+          envoltura.appendChild(dt);
+          envoltura.appendChild(dd);
+          resumen.appendChild(envoltura);
+        });
+
+        enlaceWa.href = "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(enviarReserva(datos));
+
+        form.style.display = "none";
+        confirmacion.setAttribute("data-visible", "true");
+        confirmacion.scrollIntoView({ behavior: "smooth", block: "center" });
+      });
+    }
+
+    if (volver) {
+      volver.addEventListener("click", function () {
+        confirmacion.removeAttribute("data-visible");
+        form.style.display = "";
+        form.scrollIntoView({ behavior: "smooth", block: "center" });
+      });
+    }
+  })();
+</script>
+
+</body>
+</html>
